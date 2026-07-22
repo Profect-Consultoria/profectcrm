@@ -628,6 +628,7 @@ export const App: React.FC = () => {
               leads={leads}
               pipelines={pipelines}
               onSelectLead={(lead) => setSelectedLead(lead)}
+              onScheduleMeeting={(lead) => setSchedulingLead(lead)}
             />
           )}
 

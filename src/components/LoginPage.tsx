@@ -60,9 +60,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onAuthenticated, initialEr
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', marginBottom: '24px' }}>
           <BrandLogo size={44} />
           <h1 style={{ fontSize: '18px', fontWeight: 700, color: '#0f172a' }}>Profect CRM</h1>
-          <p style={{ fontSize: '13px', color: '#64748b' }}>
-            {mode === 'login' ? 'Entre no seu espaço de trabalho' : 'Crie seu espaço de trabalho'}
-          </p>
         </div>
 
         <a

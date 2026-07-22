@@ -15,32 +15,18 @@ export function filterLeadsByCategory(leads: Lead[], category: string): Lead[] {
     case 'Novos leads':
       return leads.filter((l) => l.status === 'new');
 
-    case 'Leads de território':
-      return leads.filter((l) => l.category === 'Leads de território');
-
     case 'Modificados recentemente':
       return leads.filter((l) => daysSince(l.updatedAt) <= 7);
 
     case 'Importados recentemente':
       return leads.filter((l) => l.source === 'auto-search' && daysSince(l.createdAt) <= 7);
 
-    case 'Nunca contatados':
-      return leads.filter((l) => !l.lastContactedAt);
-
-    case 'Precisam de retorno':
-      return leads.filter((l) => l.status !== 'rejected' && daysSince(l.lastContactedAt) >= 5);
-
-    case 'Ativos':
-      return leads.filter((l) => l.status !== 'rejected');
-
-    case 'Inativos':
-      return leads.filter((l) => l.status === 'rejected');
-
     case 'Contatos 5 estrelas não abordados':
       return leads.filter((l) => (l.score || 0) >= 90 && !l.lastContactedAt);
 
     case 'Esfriando':
-      return leads.filter((l) => l.status !== 'rejected' && daysSince(l.lastContactedAt) >= 7 && daysSince(l.lastContactedAt) <= 30);
+      // Leads que estão na coluna "Novo lead" e não foram movidos nem receberam ações há 7 dias ou mais
+      return leads.filter((l) => l.status === 'new' && daysSince(l.updatedAt || l.createdAt) >= 7);
 
     case 'Leads qualificados de produto':
       return leads.filter((l) => l.status === 'qualified' && (l.score || 0) >= 85);
