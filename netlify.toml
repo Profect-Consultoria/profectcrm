@@ -4,11 +4,9 @@
 
 # Encaminha as chamadas de API para o backend no Render, mantendo tudo na mesma
 # origem do ponto de vista do navegador (evita problemas de CORS/cookies).
-# IMPORTANTE: troque a URL abaixo pela URL real do seu serviço no Render assim
-# que ele for criado (ex: https://profect-crm-api.onrender.com).
 [[redirects]]
   from = "/api/*"
-  to = "https://SUBSTITUA-PELA-URL-DO-RENDER.onrender.com/api/:splat"
+  to = "https://profectcrm.onrender.com/api/:splat"
   status = 200
   force = true
 
