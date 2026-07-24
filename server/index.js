@@ -124,7 +124,7 @@ app.post('/api/leads/search', async (req, res) => {
     });
   }
 
-  const { segment, cities } = req.body || {};
+  const { segment, cities, contactFilters } = req.body || {};
 
   if (!segment || typeof segment !== 'string' || !segment.trim()) {
     return res.status(400).json({ error: 'Informe um segmento de empresa para buscar.' });
@@ -167,8 +167,26 @@ app.post('/api/leads/search', async (req, res) => {
       });
     }
 
+    // Filtro de presença/ausência de contato (telefone/whatsapp/site). Cada campo marcado
+    // exige que a empresa TENHA aquela informação; cada campo desmarcado exige que ela
+    // NÃO tenha - usado para achar leads com dados faltando (ex: tem telefone, não tem site).
+    let results = Array.from(foundByPlaceId.values());
+    if (contactFilters && typeof contactFilters === 'object') {
+      const checks = [
+        ['phone', (r) => !!r.phone],
+        ['whatsapp', (r) => !!r.whatsapp],
+        ['website', (r) => !!r.website]
+      ];
+      results = results.filter((r) =>
+        checks.every(([key, hasValue]) => {
+          const mustHave = !!contactFilters[key];
+          return mustHave === hasValue(r);
+        })
+      );
+    }
+
     res.json({
-      results: Array.from(foundByPlaceId.values()),
+      results,
       meta: { segment: segment.trim(), cities: targetCities }
     });
   } catch (err) {

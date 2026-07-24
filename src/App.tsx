@@ -9,7 +9,6 @@ import { TrashView } from './components/TrashView';
 import { CalendarView } from './components/CalendarView';
 import { ReportsView } from './components/ReportsView';
 import { SettingsView } from './components/SettingsView';
-import { CallLogView } from './components/CallLogView';
 import { WorkspaceMembersView } from './components/WorkspaceMembersView';
 import { LoginPage } from './components/LoginPage';
 import { AcceptInvitePage } from './components/AcceptInvitePage';
@@ -20,13 +19,12 @@ import { ScheduleMeetingModal } from './components/ScheduleMeetingModal';
 import { ProfileSettingsModal } from './components/ProfileSettingsModal';
 import {
   EmailComposerModal,
-  CallModal,
   IntegrationsModal,
   Toast
 } from './components/ActionModals';
 import {
   Lead, LeadStatus, ViewMode, STATUS_LABELS, Pipeline, Meeting,
-  AppNotification, CallLogEntry, AdvancedFilters, DEFAULT_ADVANCED_FILTERS,
+  AppNotification, AdvancedFilters, DEFAULT_ADVANCED_FILTERS,
   VisibleColumns, DEFAULT_VISIBLE_COLUMNS, LeadSource, UserProfile,
   AuthUser, WorkspaceInfo, MemberRole
 } from './types';
@@ -39,7 +37,6 @@ const LOCAL_STORAGE_KEYS = [
   'salessage_active_pipeline',
   'salessage_meetings',
   'salessage_notifications',
-  'salessage_call_logs',
   'salessage_visible_columns'
 ];
 
@@ -121,23 +118,6 @@ export const App: React.FC = () => {
   useEffect(() => {
     localStorage.setItem('salessage_notifications', JSON.stringify(notifications));
   }, [notifications]);
-
-  // Histórico de ligações simuladas
-  const [callLogs, setCallLogs] = useState<CallLogEntry[]>(() => {
-    const saved = localStorage.getItem('salessage_call_logs');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        return [];
-      }
-    }
-    return [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem('salessage_call_logs', JSON.stringify(callLogs));
-  }, [callLogs]);
 
   // Colunas visíveis na tabela ("Personalizar tabela")
   const [visibleColumns, setVisibleColumns] = useState<VisibleColumns>(() => {
@@ -255,7 +235,6 @@ export const App: React.FC = () => {
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null);
   const [detailInitialTab, setDetailInitialTab] = useState<'timeline' | 'notes'>('timeline');
   const [emailLead, setEmailLead] = useState<Lead | null>(null);
-  const [callLead, setCallLead] = useState<Lead | null>(null);
   const [leadToEdit, setLeadToEdit] = useState<Lead | null>(null);
   const [schedulingLead, setSchedulingLead] = useState<Lead | null>(null);
 
@@ -508,14 +487,6 @@ export const App: React.FC = () => {
     setDetailInitialTab('notes');
   };
 
-  // Chamada simulada respondida -> registra no histórico de chamadas
-  const handleCallLogged = (lead: Lead) => {
-    setCallLogs((prev) => [
-      { id: `call-${Date.now()}`, leadId: lead.id, leadName: lead.name, createdAt: new Date().toISOString() },
-      ...prev
-    ]);
-  };
-
   const handleOpenNotifications = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
@@ -644,10 +615,6 @@ export const App: React.FC = () => {
             />
           )}
 
-          {activeView === 'calls' && (
-            <CallLogView callLogs={callLogs} leads={leads} onSelectLead={(lead) => setSelectedLead(lead)} />
-          )}
-
           {activeView === 'team' && (
             <WorkspaceMembersView
               workspace={workspaceInfo}
@@ -698,7 +665,6 @@ export const App: React.FC = () => {
                   onSelectLead={(lead) => { setSelectedLead(lead); setDetailInitialTab('timeline'); }}
                   onQuickNote={handleQuickNote}
                   onEmailLead={(lead) => setEmailLead(lead)}
-                  onCallLead={(lead) => setCallLead(lead)}
                   onDeleteLead={handleDeleteLead}
                   onEditLead={(lead) => {
                     setLeadToEdit(lead);
@@ -712,7 +678,6 @@ export const App: React.FC = () => {
                   visibleColumns={visibleColumns}
                   onSelectLead={(lead) => { setSelectedLead(lead); setDetailInitialTab('timeline'); }}
                   onEmailLead={(lead) => setEmailLead(lead)}
-                  onCallLead={(lead) => setCallLead(lead)}
                   onDeleteLead={handleDeleteLead}
                   onEditLead={(lead) => {
                     setLeadToEdit(lead);
@@ -744,7 +709,6 @@ export const App: React.FC = () => {
         onClose={() => setSelectedLead(null)}
         onUpdateStatus={handleDropLead}
         onEmailLead={(lead) => setEmailLead(lead)}
-        onCallLead={(lead) => setCallLead(lead)}
         onAddNote={handleAddNote}
       />
 
@@ -770,12 +734,6 @@ export const App: React.FC = () => {
         lead={emailLead}
         onClose={() => setEmailLead(null)}
         onSend={() => showToast(`E-mail enviado para ${emailLead?.name}`)}
-      />
-
-      <CallModal
-        lead={callLead}
-        onClose={() => setCallLead(null)}
-        onCallLogged={handleCallLogged}
       />
 
       <IntegrationsModal

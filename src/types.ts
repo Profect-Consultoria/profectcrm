@@ -55,14 +55,6 @@ export interface AppNotification {
   read: boolean;
 }
 
-// Registro de uma ligação simulada feita a partir do CallModal
-export interface CallLogEntry {
-  id: string;
-  leadId: string;
-  leadName: string;
-  createdAt: string;
-}
-
 // Perfil do usuário logado (nome e foto exibidos no cabeçalho e no rail lateral)
 export interface UserProfile {
   name: string;
@@ -181,6 +173,21 @@ export interface Meeting {
   meetLink?: string;
   createdAt: string;
 }
+
+// Filtro de presença/ausência de contato na busca automática de empresas.
+// true = a empresa DEVE ter essa informação; false = a empresa NÃO DEVE ter (usado
+// para achar leads que faltam esse dado, ex: têm telefone mas não têm site).
+export interface ContactFilters {
+  phone: boolean;
+  whatsapp: boolean;
+  website: boolean;
+}
+
+export const DEFAULT_CONTACT_FILTERS: ContactFilters = {
+  phone: false,
+  whatsapp: false,
+  website: false
+};
 
 // Resultado retornado pela busca automática de empresas (backend / Google Places API)
 export interface BusinessSearchResult {

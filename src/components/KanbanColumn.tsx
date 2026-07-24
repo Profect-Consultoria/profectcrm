@@ -12,7 +12,6 @@ interface KanbanColumnProps {
   onSelectLead: (lead: Lead) => void;
   onQuickNote: (lead: Lead) => void;
   onEmailLead: (lead: Lead) => void;
-  onCallLead: (lead: Lead) => void;
   onDeleteLead: (id: string) => void;
   onEditLead: (lead: Lead) => void;
   onScheduleMeeting: (lead: Lead) => void;
@@ -27,7 +26,6 @@ export const KanbanColumn: React.FC<KanbanColumnProps> = ({
   onSelectLead,
   onQuickNote,
   onEmailLead,
-  onCallLead,
   onDeleteLead,
   onEditLead,
   onScheduleMeeting
@@ -157,7 +155,6 @@ export const KanbanColumn: React.FC<KanbanColumnProps> = ({
               onSelectLead={onSelectLead}
               onQuickNote={onQuickNote}
               onEmailLead={onEmailLead}
-              onCallLead={onCallLead}
               onDeleteLead={onDeleteLead}
               onEditLead={onEditLead}
               onScheduleMeeting={onScheduleMeeting}

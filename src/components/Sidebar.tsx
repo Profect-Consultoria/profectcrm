@@ -3,7 +3,6 @@ import {
   User,
   PieChart,
   Settings,
-  Phone,
   CalendarClock,
   ChevronDown,
   Plus,
@@ -15,7 +14,7 @@ import { SUB_NAV_ITEMS } from '../data/initialLeads';
 import { Pipeline } from '../types';
 import { useClickOutside } from '../hooks/useClickOutside';
 
-export type AppView = 'leads' | 'calendar' | 'reports' | 'settings' | 'calls' | 'team';
+export type AppView = 'leads' | 'calendar' | 'reports' | 'settings' | 'team';
 
 interface SidebarProps {
   activeCategory: string;
@@ -196,26 +195,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onMouseLeave={(e) => { if (activeView !== 'settings') e.currentTarget.style.color = '#64748b'; }}
           >
             <Settings size={18} />
-          </button>
-
-          {/* Call Log Icon */}
-          <button
-            title="Histórico de chamadas"
-            onClick={() => onSwitchView('calls')}
-            style={{
-              background: activeView === 'calls' ? '#f5f0ff' : 'none',
-              border: 'none',
-              color: activeView === 'calls' ? '#6d1af2' : '#64748b',
-              cursor: 'pointer',
-              padding: '8px',
-              borderRadius: '8px',
-              display: 'flex',
-              transition: 'all 0.15s'
-            }}
-            onMouseEnter={(e) => { if (activeView !== 'calls') e.currentTarget.style.color = '#6d1af2'; }}
-            onMouseLeave={(e) => { if (activeView !== 'calls') e.currentTarget.style.color = '#64748b'; }}
-          >
-            <Phone size={18} />
           </button>
 
           {/* Ctrl+O Shortcut Badge */}

@@ -13,7 +13,7 @@ import {
   Star,
   AlertCircle
 } from 'lucide-react';
-import { BusinessSearchResult, Lead, LeadStatus, STATUS_LABELS } from '../types';
+import { BusinessSearchResult, ContactFilters, DEFAULT_CONTACT_FILTERS, Lead, LeadStatus, STATUS_LABELS } from '../types';
 
 interface CreateLeadModalProps {
   isOpen: boolean;
@@ -61,6 +61,7 @@ export const CreateLeadModal: React.FC<CreateLeadModalProps> = ({
   const [segment, setSegment] = useState('');
   const [cityInput, setCityInput] = useState('');
   const [cities, setCities] = useState<string[]>([]);
+  const [contactFilters, setContactFilters] = useState<ContactFilters>(DEFAULT_CONTACT_FILTERS);
   const [results, setResults] = useState<BusinessSearchResult[]>([]);
   const [selectedPlaceIds, setSelectedPlaceIds] = useState<string[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -90,6 +91,7 @@ export const CreateLeadModal: React.FC<CreateLeadModalProps> = ({
       setSegment('');
       setCityInput('');
       setCities([]);
+      setContactFilters(DEFAULT_CONTACT_FILTERS);
       setResults([]);
       setSelectedPlaceIds([]);
       setSearchError(null);
@@ -160,7 +162,7 @@ export const CreateLeadModal: React.FC<CreateLeadModalProps> = ({
       const res = await fetch('/api/leads/search', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ segment, cities })
+        body: JSON.stringify({ segment, cities, contactFilters })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -560,6 +562,45 @@ export const CreateLeadModal: React.FC<CreateLeadModalProps> = ({
                   ))}
                 </div>
               )}
+            </div>
+
+            <div>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '6px' }}>
+                Filtrar por informações de contato
+              </label>
+              <p style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '8px', lineHeight: 1.4 }}>
+                Marcado = a empresa <strong>deve ter</strong> essa informação. Desmarcado = a empresa <strong>não deve ter</strong>.
+                Ex: marque Telefone e deixe Site desmarcado para achar quem tem telefone mas não tem site.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '13px', color: '#334155', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={contactFilters.phone}
+                    onChange={(e) => setContactFilters({ ...contactFilters, phone: e.target.checked })}
+                    style={{ cursor: 'pointer', accentColor: '#6d1af2' }}
+                  />
+                  Telefone
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '13px', color: '#334155', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={contactFilters.whatsapp}
+                    onChange={(e) => setContactFilters({ ...contactFilters, whatsapp: e.target.checked })}
+                    style={{ cursor: 'pointer', accentColor: '#6d1af2' }}
+                  />
+                  WhatsApp
+                </label>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '13px', color: '#334155', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={contactFilters.website}
+                    onChange={(e) => setContactFilters({ ...contactFilters, website: e.target.checked })}
+                    style={{ cursor: 'pointer', accentColor: '#6d1af2' }}
+                  />
+                  Site
+                </label>
+              </div>
             </div>
 
             <button

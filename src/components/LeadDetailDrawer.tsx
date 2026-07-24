@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   X,
   MapPin,
-  Phone,
   Mail,
   Send,
   Clock,
@@ -21,7 +20,6 @@ interface LeadDetailDrawerProps {
   onClose: () => void;
   onUpdateStatus: (id: string, newStatus: LeadStatus) => void;
   onEmailLead: (lead: Lead) => void;
-  onCallLead: (lead: Lead) => void;
   onAddNote: (leadId: string, note: string) => void;
 }
 
@@ -31,7 +29,6 @@ export const LeadDetailDrawer: React.FC<LeadDetailDrawerProps> = ({
   onClose,
   onUpdateStatus,
   onEmailLead,
-  onCallLead,
   onAddNote
 }) => {
   const [activeTab, setActiveTab] = useState<'timeline' | 'notes'>(initialTab);
@@ -181,27 +178,6 @@ export const LeadDetailDrawer: React.FC<LeadDetailDrawerProps> = ({
             }}
           >
             <Mail size={15} /> Enviar e-mail
-          </button>
-
-          <button
-            onClick={() => onCallLead(lead)}
-            style={{
-              flex: 1,
-              padding: '8px',
-              borderRadius: '8px',
-              border: '1px solid #bbf7d0',
-              backgroundColor: '#f0fdf4',
-              color: '#16a34a',
-              fontSize: '13px',
-              fontWeight: 600,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              cursor: 'pointer'
-            }}
-          >
-            <Phone size={15} /> Ligar para o lead
           </button>
         </div>
 

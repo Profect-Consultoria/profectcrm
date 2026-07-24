@@ -23,7 +23,6 @@ interface LeadCardProps {
   onSelectLead: (lead: Lead) => void;
   onQuickNote: (lead: Lead) => void;
   onEmailLead: (lead: Lead) => void;
-  onCallLead: (lead: Lead) => void;
   onDeleteLead: (id: string) => void;
   onEditLead: (lead: Lead) => void;
   onScheduleMeeting: (lead: Lead) => void;
@@ -35,7 +34,6 @@ export const LeadCard: React.FC<LeadCardProps> = ({
   onSelectLead,
   onQuickNote,
   onEmailLead,
-  onCallLead,
   onDeleteLead,
   onEditLead,
   onScheduleMeeting
@@ -305,37 +303,6 @@ export const LeadCard: React.FC<LeadCardProps> = ({
           }}
         >
           <Mail size={14} />
-        </button>
-
-        {/* Phone action icon button */}
-        <button
-          onClick={() => onCallLead(lead)}
-          title="Ligar para contato"
-          style={{
-            width: '28px',
-            height: '28px',
-            borderRadius: '6px',
-            border: '1px solid #e2e8f0',
-            backgroundColor: '#ffffff',
-            color: '#64748b',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer',
-            transition: 'all 0.15s'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = '#f0fdf4';
-            e.currentTarget.style.borderColor = '#bbf7d0';
-            e.currentTarget.style.color = '#16a34a';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = '#ffffff';
-            e.currentTarget.style.borderColor = '#e2e8f0';
-            e.currentTarget.style.color = '#64748b';
-          }}
-        >
-          <Phone size={14} />
         </button>
 
         {/* Add Note action icon button */}

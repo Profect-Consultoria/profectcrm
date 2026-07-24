@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Send, PhoneCall, Workflow, CheckCircle, AlertCircle } from 'lucide-react';
+import { X, Send, Workflow, CheckCircle, AlertCircle } from 'lucide-react';
 import { Lead } from '../types';
 
 /* Email Modal */
@@ -39,52 +39,6 @@ export const EmailComposerModal: React.FC<{
               <Send size={14} /> Enviar e-mail
             </button>
           </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-/* Call Simulator Modal */
-export const CallModal: React.FC<{
-  lead: Lead | null;
-  onClose: () => void;
-  onCallLogged: (lead: Lead) => void;
-}> = ({ lead, onClose, onCallLogged }) => {
-  const [callingState, setCallingState] = useState<'calling' | 'connected'>('calling');
-
-  React.useEffect(() => {
-    setCallingState('calling');
-  }, [lead]);
-
-  if (!lead) return null;
-
-  const handleAnswer = () => {
-    setCallingState('connected');
-    onCallLogged(lead);
-  };
-
-  return (
-    <div className="backdrop-glass" onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-      <div className="animate-modal" onClick={(e) => e.stopPropagation()} style={{ backgroundColor: '#0b1a2d', color: '#ffffff', borderRadius: '20px', width: '100%', maxWidth: '380px', padding: '30px 20px', textAlign: 'center', boxShadow: '0 25px 50px rgba(0,0,0,0.4)' }}>
-        <img src={lead.avatar} alt={lead.name} style={{ width: '80px', height: '80px', borderRadius: '50%', margin: '0 auto 16px auto', border: '3px solid #6d1af2', objectFit: 'cover' }} />
-        <h3 style={{ fontSize: '18px', fontWeight: 700 }}>{lead.name}</h3>
-        <p style={{ fontSize: '13px', color: '#94a3b8', marginTop: '4px' }}>{lead.phone}</p>
-
-        <div style={{ margin: '24px 0', fontSize: '14px', fontWeight: 600, color: '#38bdf8' }}>
-          {callingState === 'calling' ? 'Discando para o contato...' : '00:14 - Chamada em andamento'}
-        </div>
-
-        {callingState === 'calling' && (
-          <button onClick={handleAnswer} style={{ padding: '8px 16px', borderRadius: '20px', border: 'none', backgroundColor: '#10b981', color: '#fff', fontSize: '12px', fontWeight: 600, cursor: 'pointer', marginBottom: '20px' }}>
-            Simular atendimento
-          </button>
-        )}
-
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
-          <button onClick={onClose} style={{ width: '48px', height: '48px', borderRadius: '50%', backgroundColor: '#ef4444', border: 'none', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', margin: '0 auto' }}>
-            <PhoneCall size={20} style={{ transform: 'rotate(135deg)' }} />
-          </button>
         </div>
       </div>
     </div>

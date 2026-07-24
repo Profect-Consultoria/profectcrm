@@ -7,7 +7,6 @@ import {
 } from '../types';
 import {
   Mail,
-  Phone,
   Edit3,
   Trash2,
   ArrowUpDown,
@@ -21,7 +20,6 @@ interface TableViewProps {
   visibleColumns: VisibleColumns;
   onSelectLead: (lead: Lead) => void;
   onEmailLead: (lead: Lead) => void;
-  onCallLead: (lead: Lead) => void;
   onDeleteLead: (id: string) => void;
   onEditLead: (lead: Lead) => void;
   onBulkUpdateStatus: (ids: string[], status: LeadStatus) => void;
@@ -36,7 +34,6 @@ export const TableView: React.FC<TableViewProps> = ({
   visibleColumns,
   onSelectLead,
   onEmailLead,
-  onCallLead,
   onDeleteLead,
   onEditLead,
   onBulkUpdateStatus,
@@ -284,13 +281,6 @@ export const TableView: React.FC<TableViewProps> = ({
                           style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', padding: '4px' }}
                         >
                           <Mail size={15} />
-                        </button>
-                        <button
-                          onClick={() => onCallLead(lead)}
-                          title="Ligar para o lead"
-                          style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', padding: '4px' }}
-                        >
-                          <Phone size={15} />
                         </button>
                         <button
                           onClick={() => onEditLead(lead)}
